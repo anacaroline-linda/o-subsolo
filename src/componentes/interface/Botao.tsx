@@ -4,7 +4,7 @@ export function Botao({ className = '', ...propriedades }: ComponentProps<'butto
   return (
     <button
       type="button"
-      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 border border-neutral-400 px-4 hover:bg-neutral-100 ${className}`}
+      className={`inline-flex min-h-11 cursor-pointer items-center gap-3 px-3 text-[0.95rem] text-marfim/85 transition-colors duration-500 hover:text-marfim ${className}`}
       {...propriedades}
     />
   )

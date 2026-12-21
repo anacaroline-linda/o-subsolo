@@ -17,9 +17,12 @@ Se o navegador não abrir sozinho, copie o endereço que aparece na janela escur
 |---|---|
 | `src/conteudo/textos.ts` | Textos que aparecem no site |
 | `src/paginas/` | As páginas |
+| `src/componentes/cena/` | A descida: filmagem, neve, grão e textos sobre a cena |
 | `src/componentes/estrutura/` | Cabeçalho, rodapé e organização da página |
 | `src/componentes/interface/` | Peças reutilizáveis, como botões |
 | `src/estilos/global.css` | Estilos gerais |
+| `public/cena/` | As imagens da filmagem |
+| `ferramentas/cena/` | O cenário e a câmera que geram as imagens. O site não precisa desta pasta para funcionar |
 | `public/` | Imagens e ícones |
 | `node_modules/` | Ferramentas instaladas. Não precisa mexer |
 

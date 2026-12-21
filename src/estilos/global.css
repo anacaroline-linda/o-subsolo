@@ -1,7 +1,58 @@
 @import 'tailwindcss';
 
+/* Paleta e letras do site. As classes nascem daqui: text-marfim, bg-carvao, font-titulo... */
+@theme {
+  --color-carvao: #0e0c0b;
+  --color-cafe: #2a1c14;
+  --color-marfim: #e9dfca;
+  --color-ouro: #a8926a;
+  --color-ambar: #d39a55;
+
+  --font-titulo: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
 @layer base {
-  body {
-    @apply bg-neutral-50 text-neutral-800 antialiased;
+  html {
+    background: var(--color-carvao);
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-cafe) var(--color-carvao);
   }
+
+  body {
+    @apply bg-carvao text-marfim font-sans antialiased;
+  }
+
+  ::selection {
+    background: var(--color-cafe);
+    color: var(--color-marfim);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-ouro);
+    outline-offset: 6px;
+  }
+}
+
+/* Grão de filme: a textura muda de lugar aos saltos, como em uma projeção. */
+.grao {
+  position: absolute;
+  inset: -128px;
+  opacity: 0.075;
+  pointer-events: none;
+  animation: grao 0.7s steps(1) infinite;
+}
+
+@keyframes grao {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-61px, 38px); }
+  33% { transform: translate(47px, -90px); }
+  50% { transform: translate(-103px, -29px); }
+  67% { transform: translate(83px, 71px); }
+  83% { transform: translate(-22px, 109px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grao { animation: none; }
 }
