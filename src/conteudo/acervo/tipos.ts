@@ -14,7 +14,8 @@ export type Passagem = {
   original: string
   obra: string
   parte?: string
-  capitulo: string
+  /** Ausente nas obras sem divisão em capítulos. */
+  capitulo?: string
   /** Personagem ou narrador. */
   voz: string
   tipo: 'fragmento' | 'monologo-ou-dialogo' | 'aforismo'

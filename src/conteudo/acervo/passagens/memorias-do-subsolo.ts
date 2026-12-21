@@ -248,4 +248,23 @@ export const memoriasDoSubsolo: Passagem[] = [
     justificativa:
       'Diz em uma imagem o que é viver exposto: quando tudo fere, o orgulho não é arrogância, é falta de pele.',
   },
+  {
+    ...comum,
+    id: 'memorias-16',
+    obra: 'Memórias do Subsolo',
+    voz: 'O homem do subsolo',
+    texto:
+      'O que é melhor: uma felicidade barata ou sofrimentos elevados? Vamos, o que é melhor?\nEra isso que me passava pela cabeça naquela noite, sentado em casa, quase morto de dor na alma. Nunca antes eu tinha suportado tanto sofrimento e tanto arrependimento. Mas poderia haver alguma dúvida, quando saí correndo do apartamento, de que eu voltaria para casa no meio do caminho? Nunca mais encontrei Liza e nunca mais ouvi falar dela.',
+    original:
+      'что лучше — дешевое ли счастие или возвышенные страдания? Ну-ка, что лучше? Так мне мерещилось, когда я сидел в тот вечер у себя дома, едва живой от душевной боли. Никогда я не выносил еще столько страдания и раскаяния; но разве могло быть хоть какое-либо сомнение, когда я выбегал из квартиры, что я не возвращусь с полдороги домой? Никогда больше я не встречал Лизу и ничего не слыхал о ней.',
+    parte: 'Segunda parte, A propósito da neve molhada',
+    capitulo: 'X',
+    tipo: 'monologo-ou-dialogo',
+    fonte: 'memorias-do-subsolo/2-10.txt',
+    estados: { culpa: 3, desilusao: 2, amor: 1 },
+    intensidade: 2,
+    justificativa:
+      'Ele transforma a crueldade que cometeu em pergunta filosófica, e o remorso atravessa a pergunta. Para quem inventa razões bonitas para não voltar e pedir perdão.',
+    situacao: 'aprovada',
+  },
 ]

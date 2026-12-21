@@ -56,7 +56,9 @@ export function escolherPassagem(
     .sort((a, b) => b.nota - a.nota)
 
   const corte = candidatas[0].nota * 0.5
-  const melhores = candidatas.filter((c) => c.nota >= corte).slice(0, 8)
+  // O número de concorrentes acompanha o tamanho do acervo, para nenhuma passagem ficar esquecida.
+  const limite = Math.max(8, Math.ceil(acervo.length / 5))
+  const melhores = candidatas.filter((c) => c.nota >= corte).slice(0, limite)
 
   // Sorteio em que as mais próximas têm mais chance.
   let ponto = sortear() * melhores.reduce((s, c) => s + c.nota ** 2, 0)

@@ -10,7 +10,7 @@ export function EtapaPassagem({ escolha: { passagem: p, caminho }, aoPedirOutra,
   useEffect(() => citacao.current?.focus({ preventScroll: true }), [])
 
   // "I", "IV"... levam a palavra "capítulo"; "Primeira noite" não.
-  const capitulo = /^[IVX]+$/.test(p.capitulo) ? `${textos.leitura.capitulo} ${p.capitulo}` : p.capitulo
+  const capitulo = p.capitulo && /^[IVX]+$/.test(p.capitulo) ? `${textos.leitura.capitulo} ${p.capitulo}` : p.capitulo
   const curta = p.texto.length < 170
 
   return (
@@ -18,7 +18,7 @@ export function EtapaPassagem({ escolha: { passagem: p, caminho }, aoPedirOutra,
       <blockquote
         ref={citacao}
         tabIndex={-1}
-        className={`font-titulo text-pretty outline-none ${
+        className={`font-titulo whitespace-pre-line text-pretty outline-none ${
           curta
             ? 'text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.25] font-light'
             : 'text-[clamp(1.35rem,2vw,1.7rem)] leading-[1.5]'
@@ -29,8 +29,8 @@ export function EtapaPassagem({ escolha: { passagem: p, caminho }, aoPedirOutra,
       <footer className="mt-8 text-[0.95rem] leading-relaxed text-marfim/75">
         <p>{p.voz}</p>
         <p>
-          <cite className="font-titulo text-[1.2rem] text-marfim">{p.obra}</cite>, {p.parte && `${p.parte}, `}
-          {capitulo}
+          <cite className="font-titulo text-[1.2rem] text-marfim">{p.obra}</cite>
+          {[p.parte, capitulo].filter(Boolean).map((x) => `, ${x}`)}
         </p>
         <p>{p.traducao}</p>
       </footer>
