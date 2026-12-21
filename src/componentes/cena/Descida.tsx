@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { textos } from '../../conteudo/textos'
 import { Botao } from '../interface/Botao'
+import { Leitura } from '../leitura/Leitura'
 import { Filme } from './Filme'
 import { Grao } from './Grao'
 import { Neve } from './Neve'
@@ -27,6 +28,7 @@ export function Descida() {
   const chegada = useRef<HTMLParagraphElement>(null)
   const titulo = useRef<HTMLHeadingElement>(null)
   const [lugar, setLugar] = useState<Lugar>('rua')
+  const [lendo, setLendo] = useState(false)
 
   // Ponto da descida: 0 na rua, 1 no subsolo.
   const { scrollYProgress } = useScroll({ target: secao, offset: ['start start', 'end end'] })
@@ -167,18 +169,26 @@ export function Descida() {
         <motion.div
           inert={lugar !== 'subsolo'}
           style={{ opacity: opacidadeChegada }}
-          className="absolute inset-x-0 bottom-[5svh] flex flex-col items-center gap-2 px-6 text-center"
+          className="absolute inset-x-0 bottom-[5svh]"
         >
-          <p
-            ref={chegada}
-            tabIndex={-1}
-            className="font-titulo text-[clamp(1.75rem,3vw,2.75rem)] leading-tight outline-none"
+          {/* Durante a leitura, a pergunta sai da mesa para não aparecer por trás. */}
+          <div
+            className={`flex flex-col items-center gap-2 px-6 text-center transition-opacity duration-700 ${lendo ? 'opacity-0' : ''}`}
           >
-            {textos.descida.chegada}
-          </p>
-          <Botao onClick={() => ir('rua')} className="text-marfim/70">
-            {textos.descida.voltar}
-          </Botao>
+            <p
+              ref={chegada}
+              tabIndex={-1}
+              className="font-titulo text-[clamp(1.75rem,3vw,2.75rem)] leading-tight text-balance outline-none"
+            >
+              {textos.descida.pergunta}
+            </p>
+            <div className="flex flex-wrap justify-center gap-x-6">
+              <Botao destaque onClick={() => setLendo(true)}>
+                {textos.descida.responder}
+              </Botao>
+              <Botao onClick={() => ir('rua')}>{textos.descida.voltar}</Botao>
+            </div>
+          </div>
         </motion.div>
 
         {/* A imagem surge do preto, como no começo de um filme. */}
@@ -190,6 +200,7 @@ export function Descida() {
           className="pointer-events-none absolute inset-0 -z-0 bg-carvao"
         />
       </div>
+      <Leitura aberta={lendo} aoFechar={() => setLendo(false)} />
     </section>
   )
 }

@@ -16,6 +16,7 @@
   html {
     background: var(--color-carvao);
     color-scheme: dark;
+    scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: var(--color-cafe) var(--color-carvao);
   }
