@@ -2,7 +2,7 @@ import { type MotionValue, useMotionValueEvent } from 'framer-motion'
 import { useCallback, useEffect, useRef } from 'react'
 
 const TOTAL = 289
-const endereco = (i: number) => `/cena/${String(i).padStart(3, '0')}.webp`
+const endereco = (i: number) => `${import.meta.env.BASE_URL}cena/${String(i).padStart(3, '0')}.webp`
 
 // Primeiro quadros espaçados, depois os intermediários: a descida já funciona
 // inteira antes de tudo terminar de carregar.

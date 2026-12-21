@@ -107,7 +107,7 @@ export function Descida() {
       <div className="sticky top-0 h-svh overflow-hidden bg-carvao">
         <Filme progresso={progresso} />
         <motion.img
-          src="/cena/rua.webp"
+          src={`${import.meta.env.BASE_URL}cena/rua.webp`}
           alt={textos.descida.descricaoRua}
           aria-hidden={lugar === 'subsolo'}
           style={{ opacity: fotoRua }}
@@ -119,12 +119,12 @@ export function Descida() {
           className="absolute inset-0"
         >
           <img
-            src="/cena/subsolo.webp"
+            src={`${import.meta.env.BASE_URL}cena/subsolo.webp`}
             alt={textos.descida.descricaoSubsolo}
             className="absolute inset-0 size-full object-cover"
           />
           <motion.img
-            src="/cena/subsolo-chama.webp"
+            src={`${import.meta.env.BASE_URL}cena/subsolo-chama.webp`}
             alt=""
             style={{ opacity: oscilacao }}
             className="absolute inset-0 size-full object-cover"
